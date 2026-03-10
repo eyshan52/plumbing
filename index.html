@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaFlow Plumbing | Melbourne's Trusted 24/7 Plumbing Experts</title>
+    <meta name="description" content="Professional plumbing services across Melbourne. Emergency repairs, hot water systems, blocked drains & more. Licensed, insured & available 24/7. Call now!">
+    
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#050505',
+                        secondary: '#0A0A0A',
+                        accent: '#0088FF',
+                        'accent-light': '#3399FF',
+                        'accent-green': '#00FF88',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #050505;
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0088FF;
+            border-radius: 3px;
+        }
+        
+        /* Text Glow */
+        .text-glow {
+            text-shadow: 0 0 40px rgba(0, 136, 255, 0.5);
+        }
+        
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(to right, #FFFFFF, #0088FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Grid Background */
+        .grid-bg {
+            background-image: 
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 4rem 4rem;
+        }
+        
+        /* Spotlight Effect */
+        .spotlight-card {
+            position: relative;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        
+        .spotlight-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(0, 136, 255, 0.2), transparent, rgba(0, 255, 136, 0.2));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .spotlight-card:hover::before {
+            opacity: 1;
+        }
+        
+        /* Noise Texture */
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+        
+        /* CTA Button Animation */
+        .cta-btn {
+            box-shadow: 0 0 30px rgba(0, 136, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 50px rgba(0, 136, 255, 0.5);
+        }
+        
+        /* Phone Ring Animation */
+        @keyframes ring {
+            0%, 100% { transform: rotate(0deg); }
+            10%, 30% { transform: rotate(-15deg); }
+            20%, 40% { transform: rotate(15deg); }
+            50%, 70%, 90% { transform: rotate(0deg); }
+            60%, 80% { transform: rotate(0deg); }
+        }
+        
+        .phone-ring:hover .phone-icon {
+            animation: ring 1s ease-in-out infinite;
+        }
+        
+        /* Service Card Hover */
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 136, 255, 0.5);
+        }
+        
+        .service-card:hover .service-icon {
+            transform: scale(1.1);
+            color: #0088FF;
+        }
+        
+        /* Stat Counter Animation */
+        .stat-number {
+            background: linear-gradient(180deg, #FFFFFF 0%, rgba(255,255,255,0.7) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Testimonial Card */
+        .testimonial-card {
+            background: linear-gradient(135deg, rgba(17, 17, 17, 0.9), rgba(10, 10, 10, 0.9));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        /* Glass Panel */
+        .glass-panel {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Water Drop Animation */
+        @keyframes drop {
+            0% { transform: translateY(-20px); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(20px); opacity: 0; }
+        }
+        
+        .water-drop {
+            animation: drop 2s ease-in-out infinite;
+        }
+        
+        /* Pipe Line Animation */
+        @keyframes flow {
+            0% { stroke-dashoffset: 100; }
+            100% { stroke-dashoffset: 0; }
+        }
+        
+        /* Hero Orb */
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        /* Navigation Active State */
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, #0088FF, #00FF88);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Noise Overlay -->
+    <div class="noise-overlay"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 h-20 px-6 flex items-center justify-between backdrop-blur-xl bg-primary/80 border-b border-white/5">
+        <div class="max-w-7xl mx-auto w-full flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="relative w-10 h-10 flex items-center justify-center">
+                    <div class="absolute inset-0 bg-accent rounded-full blur-lg opacity-50 group-hover:opacity-80 transition-opacity"></div>
+                    <div class="relative bg-accent rounded-full w-10 h-10 flex items-center justify-center">
+                        <span class="iconify text-white text-xl" data-icon="mdi:water"></span>
+                    </div>
+                </div>
+                <span class="font-display font-bold text-xl tracking-tight">
+                    Aqua<span class="text-accent">Flow</span>
+                </span>
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#services" class="nav-link text-sm text-neutral-400 hover:text-white transition-colors">Services</a>
+                <a href="#about" class="nav-link text-sm text-neutral-400 hover:text-white transition-colors">About</a>
+                <a href="#testimonials" class="nav-link text-sm text-neutral-400 hover:text-white transition-colors">Reviews</a>
+                <a href="#areas" class="nav-link text-sm text-neutral-400 hover:text-white transition-colors">Service Areas</a>
+                <a href="#contact" class="nav-link text-sm text-neutral-400 hover:text-white transition-colors">Contact</a>
+            </div>
+            
+            <!-- CTA Buttons -->
+            <div class="flex items-center gap-4">
+                <a href="tel:0400000000" class="hidden sm:flex items-center gap-2 text-sm font-medium text-white hover:text-accent transition-colors phone-ring">
+                    <span class="iconify phone-icon text-lg" data-icon="mdi:phone"></span>
+                    <span class="font-mono">0400 000 000</span>
+                </a>
+                <a href="#contact" class="cta-btn bg-accent text-white text-xs font-bold uppercase tracking-widest px-6 py-3 rounded-full hover:bg-white hover:text-black transition-all">
+                    Get a Quote
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white">
+                <span class="iconify text-2xl" data-icon="mdi:menu"></span>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-primary/95 backdrop-blur-xl hidden">
+        <div class="flex flex-col items-center justify-center h-full gap-8">
+            <a href="#services" class="text-2xl font-display text-white hover:text-accent transition-colors">Services</a>
+            <a href="#about" class="text-2xl font-display text-white hover:text-accent transition-colors">About</a>
+            <a href="#testimonials" class="text-2xl font-display text-white hover:text-accent transition-colors">Reviews</a>
+            <a href="#areas" class="text-2xl font-display text-white hover:text-accent transition-colors">Service Areas</a>
+            <a href="#contact" class="text-2xl font-display text-white hover:text-accent transition-colors">Contact</a>
+            <a href="tel:0400000000" class="cta-btn bg-accent text-white text-sm font-bold uppercase tracking-widest px-8 py-4 rounded-full mt-4">
+                Call Now: 0400 000 000
+            </a>
+        </div>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden grid-bg">
+        <!-- Background Effects -->
+        <div class="absolute inset-0 pointer-events-none">
+            <!-- Gradient Orbs -->
+            <div class="hero-orb w-[600px] h-[600px] bg-accent/20 top-0 left-1/4"></div>
+            <div class="hero-orb w-[400px] h-[400px] bg-accent-green/10 bottom-0 right-1/4" style="animation-delay: -4s;"></div>
+            
+            <!-- Radial Gradient -->
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-primary/50 to-primary"></div>
+            
+            <!-- Scanlines -->
+            <div class="absolute inset-0 opacity-10" style="background: linear-gradient(to bottom, transparent 0%, transparent 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1) 100%); background-size: 100% 4px;"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-6 text-center">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-8">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-green opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-accent-green"></span>
+                </span>
+                <span class="text-xs font-mono text-neutral-400 uppercase tracking-widest">Available 24/7 Across Melbourne</span>
+            </div>
+            
+            <!-- Main Headline -->
+            <h1 class="font-display font-bold text-5xl md:text-7xl lg:text-8xl tracking-tighter leading-none mb-6 text-glow">
+                <span class="block">Melbourne's</span>
+                <span class="gradient-text">Trusted Plumbers</span>
+            </h1>
+            
+            <!-- Subtitle -->
+            <p class="text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+                From emergency repairs to complete installations, we deliver reliable plumbing solutions with honest pricing and guaranteed workmanship.
+            </p>
+            
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                <a href="tel:0400000000" class="cta-btn bg-accent text-white text-sm font-bold uppercase tracking-widest px-8 py-4 rounded-full flex items-center gap-3 group">
+                    <span class="iconify text-xl group-hover:animate-pulse" data-icon="mdi:phone"></span>
+                    Call Now - 24/7 Emergency
+                </a>
+                <a href="#services" class="glass-panel text-white text-sm font-bold uppercase tracking-widest px-8 py-4 rounded-full hover:bg-white/10 transition-all flex items-center gap-3">
+                    View Our Services
+                    <span class="iconify" data-icon="mdi:arrow-right"></span>
+                </a>
+            </div>
+            
+            <!-- Trust Badges -->
+            <div class="flex flex-wrap items-center justify-center gap-6 md:gap-12 opacity-60">
+                <div class="flex items-center gap-2">
+                    <span class="iconify text-2xl text-accent-green" data-icon="mdi:check-decagram"></span>
+                    <span class="text-sm text-neutral-300">Licensed & Insured</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="iconify text-2xl text-accent" data-icon="mdi:shield-check"></span>
+                    <span class="text-sm text-neutral-300">Lifetime Guarantee</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="iconify text-2xl text-yellow-500" data-icon="mdi:star"></span>
+                    <span class="text-sm text-neutral-300">5-Star Rated</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="iconify text-2xl text-accent-green" data-icon="mdi:clock-check"></span>
+                    <span class="text-sm text-neutral-300">Same Day Service</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+            <span class="text-xs text-neutral-500 uppercase tracking-widest">Scroll</span>
+            <div class="w-6 h-10 rounded-full border border-white/20 flex items-start justify-center p-2">
+                <div class="w-1 h-2 bg-accent rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Stats Section -->
+    <section class="py-20 border-y border-white/5 bg-secondary/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="stat-number font-display text-4xl md:text-5xl font-bold mb-2">15+</div>
+                    <div class="text-sm text-neutral-500 uppercase tracking-wider">Years Experience</div>
+                </div>
+                <div class="text-center">
+                    <div class="stat-number font-display text-4xl md:text-5xl font-bold mb-2">10K+</div>
+                    <div class="text-sm text-neutral-500 uppercase tracking-wider">Jobs Completed</div>
+                </div>
+                <div class="text-center">
+                    <div class="stat-number font-display text-4xl md:text-5xl font-bold mb-2">30</div>
+                    <div class="text-sm text-neutral-500 uppercase tracking-wider">Min Response</div>
+                </div>
+                <div class="text-center">
+                    <div class="stat-number font-display text-4xl md:text-5xl font-bold mb-2">100%</div>
+                    <div class="text-sm text-neutral-500 uppercase tracking-wider">Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Services Section -->
+    <section id="services" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-6">
+                    <span class="iconify text-accent" data-icon="mdi:wrench"></span>
+                    <span class="text-xs font-mono text-neutral-400 uppercase tracking-widest">Our Services</span>
+                </div>
+                <h2 class="font-display text-4xl md:text-6xl font-bold tracking-tighter mb-6">
+                    Complete Plumbing <span class="gradient-text">Solutions</span>
+                </h2>
+                <p class="text-neutral-400 max-w-2xl mx-auto text-lg">
+                    From routine maintenance to complex installations, our licensed plumbers handle it all with precision and care.
+                </p>
+            </div>
+            
+            <!-- Services Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service 1 -->
+                <div class="service-card spotlight-card p-8 group cursor-pointer">
+                    <div class="service-icon w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center mb-6 transition-all duration-300">
+                        <span class="iconify text-3xl text-accent" data-icon="mdi:pipe-leak"></span>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold mb-3">Emergency Repairs</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-4">
+                        Burst pipes, major leaks, and plumbing emergencies. We're available 24/7 with rapid response times across Melbourne.
+                    </p>
+                    <div class="flex items-center gap-2 text-accent text-sm font-medium group-hover:gap-4 transition-all">
+                        <span>Learn More</span>
+                        <span class="iconify" data-icon="mdi:arrow-right"></span>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card spotlight-card p-8 group cursor-pointer">
+                    <div class="service-icon w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center mb-6 transition-all duration-300">
+                        <span class="iconify text-3xl text-accent" data-icon="mdi:water-boiler"></span>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold mb-3">Hot Water Systems</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-4">
+                        Installation, repairs, and maintenance for all hot water systems. Gas, electric, solar, and heat pump solutions.
+                    </p>
+                    <div class="flex items-center gap-2 text-accent text-sm font-medium group-hover:gap-4 transition-all">
+                        <span>Learn More</span>
+                        <span class="iconify" data-icon="mdi:arrow-right"></span>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card spotlight-card p-8 group cursor-pointer">
+                    <div class="service-icon w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center mb-6 transition-all duration-300">
+                        <span class="iconify text-3xl text-accent" data-icon="mdi:toilet"></span>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold mb-3">Blocked Drains</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-4">
+                        Expert drain clearing using CCTV inspection and high-pressure water jetting. Fast, effective, and long-lasting results.
+                    </p>
+                    <div class="flex items-center gap-2 text-accent text-sm font-medium group-hover:gap-4 transition-all">
+                        <span>Learn More</span>
+                        <span class="iconify" data-icon="mdi:arrow-right"></span>
+                    </div>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-card spotlight-card p-8 group cursor-pointer">
+                    <div class="service-icon w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center mb-6 transition-all duration-300">
+                        <span class="iconify text-3xl text-accent" data-icon="mdi:home-flood"></span>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold mb-3">Roofing & Guttering</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-4">
+                        Roof leak repairs, gutter installation, and downpipe solutions. Protect your home from water damage.
+                    </p>
+                    <div class="flex items-center gap-2 text-accent text-sm font-medium group-hover:gap-4 transition-all">
+                        <span>Learn More</span>
+                        <span class="iconify" data-icon="mdi:arrow-right"></span>
+                    </div>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="service-card spotlight-card p-8 group cursor-pointer">
+                    <div class="service-icon w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center mb-6 transition-all duration-300">
+                        <span class="iconify text-3xl text-accent" data-icon="mdi:gas-cylinder"></span>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold mb-3">Gas Fitting</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-4">
+                        Licensed gas fitters for installations, repairs, and safety inspections. All work certified to Australian standards.
+                    </p>
+                    <div class="flex items-center gap-2 text-accent text-sm font-medium group-hover:gap-4 transition-all">
+                        <span>Learn More</span>
+                        <span class="iconify" data-icon="mdi:arrow-right"></span>
+                    </div>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="service-card spotlight-card p-8 group cursor-pointer">
+                    <div class="service-icon w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center mb-6 transition-all duration-300">
+                        <span class="iconify text-3xl text-accent" data-icon="mdi:bathroom"></span>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold mb-3">Bathroom Renovations</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-4">
+                        Complete bathroom plumbing for renovations and new builds. From design to installation, we deliver excellence.
+                    </p>
+                    <div class="flex items-center gap-2 text-accent text-sm font-medium group-hover:gap-4 transition-all">
+                        <span>Learn More</span>
+                        <span class="iconify" data-icon="mdi:arrow-right"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- View All CTA -->
+            <div class="text-center mt-12">
+                <a href="#contact" class="inline-flex items-center gap-3 text-accent hover:text-white transition-colors">
+                    <span class="text-sm font-medium uppercase tracking-wider">View All Services</span>
+                    <span class="iconify" data-icon="mdi:arrow-right"></span>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-32 relative bg-secondary/30">
+        <!-- Background -->
+        <div class="absolute inset-0 grid-bg opacity-50"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Left Content -->
+                <div>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-6">
+                        <span class="iconify text-accent" data-icon="mdi:information"></span>
+                        <span class="text-xs font-mono text-neutral-400 uppercase tracking-widest">About Us</span>
+                    </div>
+                    
+                    <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tighter mb-6">
+                        Melbourne's <span class="gradient-text">Trusted</span> Plumbing Experts
+                    </h2>
+                    
+                    <p class="text-neutral-400 leading-relaxed mb-6">
+                        For over 15 years, AquaFlow Plumbing has been Melbourne's go-to choice for quality plumbing services. Our team of licensed professionals brings expertise, reliability, and honest pricing to every job.
+                    </p>
+                    
+                    <p class="text-neutral-400 leading-relaxed mb-8">
+                        We understand that plumbing issues can be stressful. That's why we're committed to providing prompt, professional service with clear communication every step of the way. From emergency repairs to planned renovations, we treat your home with the care it deserves.
+                    </p>
+                    
+                    <!-- Features List -->
+                    <div class="grid sm:grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-start gap-3">
+                            <span class="iconify text-accent-green text-xl mt-0.5" data-icon="mdi:check-circle"></span>
+                            <div>
+                                <div class="font-medium text-sm">Fully Licensed & Insured</div>
+                                <div class="text-neutral-500 text-xs">PIC Licensed Plumbers</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="iconify text-accent-green text-xl mt-0.5" data-icon="mdi:check-circle"></span>
+                            <div>
+                                <div class="font-medium text-sm">Upfront Pricing</div>
+                                <div class="text-neutral-500 text-xs">No hidden costs or surprises</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="iconify text-accent-green text-xl mt-0.5" data-icon="mdi:check-circle"></span>
+                            <div>
+                                <div class="font-medium text-sm">Quality Guarantee</div>
+                                <div class="text-neutral-500 text-xs">Lifetime workmanship warranty</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="iconify text-accent-green text-xl mt-0.5" data-icon="mdi:check-circle"></span>
+                            <div>
+                                <div class="font-medium text-sm">Same Day Service</div>
+                                <div class="text-neutral-500 text-xs">Fast response guaranteed</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="inline-flex items-center gap-3 cta-btn bg-accent text-white text-sm font-bold uppercase tracking-widest px-8 py-4 rounded-full">
+                        Get a Free Quote
+                        <span class="iconify" data-icon="mdi:arrow-right"></span>
+                    </a>
+                </div>
+                
+                <!-- Right Content - Image/Stats -->
+                <div class="relative">
+                    <!-- Main Card -->
+                    <div class="spotlight-card p-8 relative overflow-hidden">
+                        <!-- Decorative Elements -->
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-accent/10 rounded-full blur-3xl"></div>
+                        
+                        <!-- Image Placeholder -->
+                        <div class="aspect-video bg-gradient-to-br from-secondary to-primary rounded-lg mb-6 flex items-center justify-center overflow-hidden">
+                            <div class="text-center">
+                                <span class="iconify text-6xl text-accent/30" data-icon="mdi:account-hard-hat"></span>
+                                <p class="text-neutral-600 text-sm mt-2">Professional Team Photo</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Quick Stats -->
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div>
+                                <div class="text-2xl font-display font-bold text-accent">15+</div>
+                                <div class="text-xs text-neutral-500">Years</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-display font-bold text-accent">50+</div>
+                                <div class="text-xs text-neutral-500">Team Members</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-display font-bold text-accent">10K+</div>
+                                <div class="text-xs text-neutral-500">Happy Clients</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-4 -right-4 glass-panel rounded-xl p-4 shadow-2xl">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-accent-green/20 rounded-full flex items-center justify-center">
+                                <span class="iconify text-2xl text-accent-green" data-icon="mdi:thumb-up"></span>
+                            </div>
+                            <div>
+                                <div class="font-bold text-lg">4.9/5</div>
+                                <div class="text-xs text-neutral-500">500+ Reviews</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Why Choose Us Section -->
+    <section class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-6">
+                    <span class="iconify text-accent" data-icon="mdi:star-four-points"></span>
+                    <span class="text-xs font-mono text-neutral-400 uppercase tracking-widest">Why Choose Us</span>
+                </div>
+                <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tighter">
+                    The <span class="gradient-text">AquaFlow</span> Difference
+                </h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Feature 1 -->
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center mx-auto mb-6">
+                        <span class="iconify text-3xl text-accent" data-icon="mdi:clock-fast"></span>
+                    </div>
+                    <h3 class="font-display font-semibold text-lg mb-2">30-Min Response</h3>
+                    <p class="text-neutral-500 text-sm">Emergency calls answered within 30 minutes, guaranteed.</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center mx-auto mb-6">
+                        <span class="iconify text-3xl text-accent" data-icon="mdi:currency-usd"></span>
+                    </div>
+                    <h3 class="font-display font-semibold text-lg mb-2">Fixed Price Quotes</h3>
+                    <p class="text-neutral-500 text-sm">Know the cost upfront. No surprises, no hidden fees.</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center mx-auto mb-6">
+                        <span class="iconify text-3xl text-accent" data-icon="mdi:certificate"></span>
+                    </div>
+                    <h3 class="font-display font-semibold text-lg mb-2">Certified Experts</h3>
+                    <p class="text-neutral-500 text-sm">All plumbers are fully licensed and insured.</p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center mx-auto mb-6">
+                        <span class="iconify text-3xl text-accent" data-icon="mdi:shield-check"></span>
+                    </div>
+                    <h3 class="font-display font-semibold text-lg mb-2">Lifetime Warranty</h3>
+                    <p class="text-neutral-500 text-sm">We stand behind our work with lifetime guarantees.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-32 relative bg-secondary/30">
+        <div class="absolute inset-0 grid-bg opacity-30"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-6">
+                    <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                    <span class="text-xs font-mono text-neutral-400 uppercase tracking-widest">Testimonials</span>
+                </div>
+                <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tighter mb-6">
+                    What Our <span class="gradient-text">Clients Say</span>
+                </h2>
+                <p class="text-neutral-400 max-w-xl mx-auto">
+                    Don't just take our word for it. Here's what Melbourne homeowners have to say about our services.
+                </p>
+            </div>
+            
+            <!-- Testimonials Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card rounded-2xl p-6">
+                    <div class="flex items-center gap-1 mb-4">
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                    </div>
+                    <p class="text-neutral-300 text-sm leading-relaxed mb-6">
+                        "Called AquaFlow at 2am for a burst pipe emergency. They arrived within 20 minutes and had everything fixed by 3am. Absolutely incredible service!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-accent-green flex items-center justify-center">
+                            <span class="font-bold text-sm">SM</span>
+                        </div>
+                        <div>
+                            <div class="font-medium text-sm">Sarah M.</div>
+                            <div class="text-xs text-neutral-500">South Yarra</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card rounded-2xl p-6">
+                    <div class="flex items-center gap-1 mb-4">
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                    </div>
+                    <p class="text-neutral-300 text-sm leading-relaxed mb-6">
+                        "Best plumbers in Melbourne! They installed our new hot water system quickly and professionally. The price was exactly what they quoted. Highly recommend!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-accent-green flex items-center justify-center">
+                            <span class="font-bold text-sm">JD</span>
+                        </div>
+                        <div>
+                            <div class="font-medium text-sm">James D.</div>
+                            <div class="text-xs text-neutral-500">Richmond</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card rounded-2xl p-6">
+                    <div class="flex items-center gap-1 mb-4">
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                    </div>
+                    <p class="text-neutral-300 text-sm leading-relaxed mb-6">
+                        "Had a blocked drain that three other plumbers couldn't fix. AquaFlow used their CCTV camera, found the issue, and fixed it same day. Legend!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-accent-green flex items-center justify-center">
+                            <span class="font-bold text-sm">MK</span>
+                        </div>
+                        <div>
+                            <div class="font-medium text-sm">Michael K.</div>
+                            <div class="text-xs text-neutral-500">Brunswick</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 4 -->
+                <div class="testimonial-card rounded-2xl p-6">
+                    <div class="flex items-center gap-1 mb-4">
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                    </div>
+                    <p class="text-neutral-300 text-sm leading-relaxed mb-6">
+                        "Professional, punctual, and reasonably priced. They explained everything they were doing and left the place spotless. Will definitely use again."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-accent-green flex items-center justify-center">
+                            <span class="font-bold text-sm">AL</span>
+                        </div>
+                        <div>
+                            <div class="font-medium text-sm">Amanda L.</div>
+                            <div class="text-xs text-neutral-500">Fitzroy</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 5 -->
+                <div class="testimonial-card rounded-2xl p-6">
+                    <div class="flex items-center gap-1 mb-4">
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                    </div>
+                    <p class="text-neutral-300 text-sm leading-relaxed mb-6">
+                        "We've used AquaFlow for our rental properties for years. They're reliable, honest, and always provide detailed reports for our records."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-accent-green flex items-center justify-center">
+                            <span class="font-bold text-sm">PT</span>
+                        </div>
+                        <div>
+                            <div class="font-medium text-sm">Property Team</div>
+                            <div class="text-xs text-neutral-500">Melbourne CBD</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 6 -->
+                <div class="testimonial-card rounded-2xl p-6">
+                    <div class="flex items-center gap-1 mb-4">
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                    </div>
+                    <p class="text-neutral-300 text-sm leading-relaxed mb-6">
+                        "Our bathroom renovation was handled beautifully. The team coordinated everything perfectly and the result exceeded our expectations."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-accent-green flex items-center justify-center">
+                            <span class="font-bold text-sm">RC</span>
+                        </div>
+                        <div>
+                            <div class="font-medium text-sm">Rachel C.</div>
+                            <div class="text-xs text-neutral-500">Kew</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Google Reviews Badge -->
+            <div class="flex justify-center mt-12">
+                <a href="#" class="glass-panel rounded-full px-6 py-3 flex items-center gap-4 hover:bg-white/5 transition-colors">
+                    <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" alt="Google" class="h-5 opacity-80">
+                    <div class="flex items-center gap-2">
+                        <div class="flex">
+                            <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                            <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                            <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                            <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                            <span class="iconify text-yellow-500" data-icon="mdi:star"></span>
+                        </div>
+                        <span class="text-sm text-neutral-400">4.9 from 500+ reviews</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Service Areas Section -->
+    <section id="areas" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-6">
+                    <span class="iconify text-accent" data-icon="mdi:map-marker"></span>
+                    <span class="text-xs font-mono text-neutral-400 uppercase tracking-widest">Service Areas</span>
+                </div>
+                <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tighter mb-6">
+                    Serving All of <span class="gradient-text">Melbourne</span>
+                </h2>
+                <p class="text-neutral-400 max-w-xl mx-auto">
+                    From the CBD to the outer suburbs, our team covers all Melbourne metropolitan areas.
+                </p>
+            </div>
+            
+            <!-- Areas Grid -->
+            <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="glass-panel rounded-xl p-4 text-center hover:border-accent/50 transition-colors cursor-pointer">
+                    <span class="text-sm text-neutral-300">Melbourne CBD</span>
+                </div>
+                <div class="glass-panel rounded-xl p-4 text-center hover:border-accent/50 transition-colors cursor-pointer">
+                    <span class="text-sm text-neutral-300">South Yarra</span>
+                </div>
+                <div class="glass-panel rounded-xl p-4 text-center hover:border-accent/50 transition-colors cursor-pointer">
+                    <span class="text-sm text-neutral-300">Richmond</span>
+                </div>
+                <div class="glass-panel rounded-xl p-4 text-center hover:border-accent/50 transition-colors cursor-pointer">
+                    <span class="text-sm text-neutral-300">Brunswick</span>
+                </div>
+                <div class="glass-panel rounded-xl p-4 text-center hover:border-accent/50 transition-colors cursor-pointer">
+                    <span class="text-sm text-neutral-300">Fitzroy</span>
+                </div>
+                <div class="glass-panel rounded-xl p-4 text-center hover:border-accent/50 transition-colors cursor-pointer">
+                    <span class="text-sm text-neutral-300">Collingwood</span>
+                </div>
+                <div class="glass-panel rounded-xl p-4 text-center hover:border-accent/50 transition-colors cursor-pointer">
+                    <span class="text-sm text-neutral-300">St Kilda</span>
+                </div>
+                <div class="glass-panel rounded-xl p-4 text-center hover:border-accent/50 transition-colors cursor-pointer">
+                    <span class="text-sm text-neutral-300">Port Melbourne</span>
+                </div>
+                <div class="glass-panel rounded-xl p-4 text-center hover:border-accent/50 transition-colors cursor-pointer">
+                    <span class="text-sm text-neutral-300">Kew</span>
+                </div>
+                <div class="glass-panel rounded-xl p-4 text-center hover:border-accent/50 transition-colors cursor-pointer">
+                    <span class="text-sm text-neutral-300">Hawthorn</span>
+                </div>
+                <div class="glass-panel rounded-xl p-4 text-center hover:border-accent/50 transition-colors cursor-pointer">
+                    <span class="text-sm text-neutral-300">Camberwell</span>
+                </div>
+                <div class="glass-panel rounded-xl p-4 text-center hover:border-accent/50 transition-colors cursor-pointer">
+                    <span class="text-sm text-neutral-300">Preston</span>
+                </div>
+                <div class="glass-panel rounded-xl p-4 text-center hover:border-accent/50 transition-colors cursor-pointer">
+                    <span class="text-sm text-neutral-300">Northcote</span>
+                </div>
+                <div class="glass-panel rounded-xl p-4 text-center hover:border-accent/50 transition-colors cursor-pointer">
+                    <span class="text-sm text-neutral-300">Carlton</span>
+                </div>
+                <div class="glass-panel rounded-xl p-4 text-center hover:border-accent/50 transition-colors cursor-pointer">
+                    <span class="text-sm text-neutral-300">South Melbourne</span>
+                </div>
+                <div class="glass-panel rounded-xl p-4 text-center hover:border-accent/50 transition-colors cursor-pointer">
+                    <span class="text-sm text-accent">And More...</span>
+                </div>
+            </div>
+            
+            <!-- Map Placeholder -->
+            <div class="mt-12 spotlight-card p-2">
+                <div class="aspect-[21/9] bg-secondary rounded-xl flex items-center justify-center">
+                    <div class="text-center">
+                        <span class="iconify text-6xl text-accent/30" data-icon="mdi:map"></span>
+                        <p class="text-neutral-600 text-sm mt-2">Interactive Service Map</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="py-32 relative overflow-hidden">
+        <!-- Background Effects -->
+        <div class="absolute inset-0">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-accent/10 rounded-full blur-[150px]"></div>
+        </div>
+        
+        <div class="relative max-w-4xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-accent/30 bg-accent/10 backdrop-blur-sm mb-6">
+                <span class="iconify text-accent animate-pulse" data-icon="mdi:phone-ring"></span>
+                <span class="text-xs font-mono text-accent uppercase tracking-widest">24/7 Emergency Service</span>
+            </div>
+            
+            <h2 class="font-display text-4xl md:text-6xl font-bold tracking-tighter mb-6 text-glow">
+                Need a Plumber <span class="gradient-text">Right Now?</span>
+            </h2>
+            
+            <p class="text-neutral-400 text-lg mb-10 max-w-xl mx-auto">
+                Don't let a plumbing problem ruin your day. Our emergency team is ready to help 24 hours a day, 7 days a week.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="tel:0400000000" class="cta-btn bg-accent text-white text-lg font-bold uppercase tracking-widest px-10 py-5 rounded-full flex items-center gap-3 group">
+                    <span class="iconify text-2xl group-hover:animate-pulse" data-icon="mdi:phone"></span>
+                    0400 000 000
+                </a>
+                <a href="#contact" class="glass-panel text-white text-sm font-bold uppercase tracking-widest px-8 py-5 rounded-full hover:bg-white/10 transition-all">
+                    Request a Callback
+                </a>
+            </div>
+            
+            <p class="text-neutral-600 text-sm mt-8">
+                No call-out fee for Melbourne metro area • Same day service guaranteed
+            </p>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 relative bg-secondary/50">
+        <div class="absolute inset-0 grid-bg opacity-30"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Contact Info -->
+                <div>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-6">
+                        <span class="iconify text-accent" data-icon="mdi:email"></span>
+                        <span class="text-xs font-mono text-neutral-400 uppercase tracking-widest">Contact Us</span>
+                    </div>
+                    
+                    <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tighter mb-6">
+                        Get Your <span class="gradient-text">Free Quote</span>
+                    </h2>
+                    
+                    <p class="text-neutral-400 mb-8">
+                        Ready to get started? Fill out the form and we'll get back to you within 30 minutes during business hours.
+                    </p>
+                    
+                    <!-- Contact Details -->
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-xl text-accent" data-icon="mdi:phone"></span>
+                            </div>
+                            <div>
+                                <div class="font-medium mb-1">Phone</div>
+                                <a href="tel:0400000000" class="text-neutral-400 hover:text-accent transition-colors font-mono">0400 000 000</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-xl text-accent" data-icon="mdi:email"></span>
+                            </div>
+                            <div>
+                                <div class="font-medium mb-1">Email</div>
+                                <a href="mailto:info@aquaflowplumbing.com.au" class="text-neutral-400 hover:text-accent transition-colors">info@aquaflowplumbing.com.au</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-xl text-accent" data-icon="mdi:clock"></span>
+                            </div>
+                            <div>
+                                <div class="font-medium mb-1">Hours</div>
+                                <div class="text-neutral-400">24/7 Emergency Service</div>
+                                <div class="text-neutral-500 text-sm">Office: Mon-Fri 7am-6pm, Sat 8am-2pm</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-xl text-accent" data-icon="mdi:map-marker"></span>
+                            </div>
+                            <div>
+                                <div class="font-medium mb-1">Location</div>
+                                <div class="text-neutral-400">Serving all Melbourne metropolitan areas</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div class="flex items-center gap-4 mt-8">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-accent/20 hover:border-accent/50 transition-all">
+                            <span class="iconify text-lg" data-icon="mdi:facebook"></span>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-accent/20 hover:border-accent/50 transition-all">
+                            <span class="iconify text-lg" data-icon="mdi:instagram"></span>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-accent/20 hover:border-accent/50 transition-all">
+                            <span class="iconify text-lg" data-icon="mdi:google"></span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="spotlight-card p-8">
+                    <form class="space-y-6">
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">First Name *</label>
+                                <input type="text" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-neutral-600 focus:border-accent focus:outline-none transition-colors" placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Last Name *</label>
+                                <input type="text" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-neutral-600 focus:border-accent focus:outline-none transition-colors" placeholder="Smith">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Phone Number *</label>
+                            <input type="tel" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-neutral-600 focus:border-accent focus:outline-none transition-colors" placeholder="04XX XXX XXX">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Email Address</label>
+                            <input type="email" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-neutral-600 focus:border-accent focus:outline-none transition-colors" placeholder="john@example.com">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Service Required *</label>
+                            <select required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-accent focus:outline-none transition-colors">
+                                <option value="" class="bg-secondary">Select a service</option>
+                                <option value="emergency" class="bg-secondary">Emergency Repair</option>
+                                <option value="hot-water" class="bg-secondary">Hot Water System</option>
+                                <option value="blocked-drain" class="bg-secondary">Blocked Drain</option>
+                                <option value="roofing" class="bg-secondary">Roofing & Guttering</option>
+                                <option value="gas" class="bg-secondary">Gas Fitting</option>
+                                <option value="bathroom" class="bg-secondary">Bathroom Renovation</option>
+                                <option value="other" class="bg-secondary">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Describe Your Issue *</label>
+                            <textarea required rows="4" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-neutral-600 focus:border-accent focus:outline-none transition-colors resize-none" placeholder="Please describe your plumbing issue..."></textarea>
+                        </div>
+                        
+                        <div class="flex items-start gap-3">
+                            <input type="checkbox" id="urgent" class="mt-1 accent-accent">
+                            <label for="urgent" class="text-sm text-neutral-400">This is an emergency and I need immediate assistance</label>
+                        </div>
+                        
+                        <button type="submit" class="w-full cta-btn bg-accent text-white text-sm font-bold uppercase tracking-widest py-4 rounded-full flex items-center justify-center gap-3">
+                            <span>Send Message</span>
+                            <span class="iconify" data-icon="mdi:send"></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-16 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Company Info -->
+                <div>
+                    <a href="#" class="flex items-center gap-3 mb-6">
+                        <div class="bg-accent rounded-full w-10 h-10 flex items-center justify-center">
+                            <span class="iconify text-white text-xl" data-icon="mdi:water"></span>
+                        </div>
+                        <span class="font-display font-bold text-xl tracking-tight">
+                            Aqua<span class="text-accent">Flow</span>
+                        </span>
+                    </a>
+                    <p class="text-neutral-500 text-sm leading-relaxed mb-6">
+                        Melbourne's trusted plumbing experts. Available 24/7 for all your plumbing needs.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Flag_of_Australia.svg/32px-Flag_of_Australia.svg.png" alt="Australian Flag" class="h-4 opacity-50">
+                        <span class="text-xs text-neutral-600">Proudly Australian Owned</span>
+                    </div>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h4 class="font-display font-semibold mb-6">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-sm text-neutral-500 hover:text-accent transition-colors">Emergency Repairs</a></li>
+                        <li><a href="#" class="text-sm text-neutral-500 hover:text-accent transition-colors">Hot Water Systems</a></li>
+                        <li><a href="#" class="text-sm text-neutral-500 hover:text-accent transition-colors">Blocked Drains</a></li>
+                        <li><a href="#" class="text-sm text-neutral-500 hover:text-accent transition-colors">Roofing & Guttering</a></li>
+                        <li><a href="#" class="text-sm text-neutral-500 hover:text-accent transition-colors">Gas Fitting</a></li>
+                        <li><a href="#" class="text-sm text-neutral-500 hover:text-accent transition-colors">Bathroom Renovations</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-display font-semibold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#about" class="text-sm text-neutral-500 hover:text-accent transition-colors">About Us</a></li>
+                        <li><a href="#testimonials" class="text-sm text-neutral-500 hover:text-accent transition-colors">Reviews</a></li>
+                        <li><a href="#areas" class="text-sm text-neutral-500 hover:text-accent transition-colors">Service Areas</a></li>
+                        <li><a href="#contact" class="text-sm text-neutral-500 hover:text-accent transition-colors">Contact</a></li>
+                        <li><a href="#" class="text-sm text-neutral-500 hover:text-accent transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="text-sm text-neutral-500 hover:text-accent transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <!-- License Info -->
+                <div>
+                    <h4 class="font-display font-semibold mb-6">Licenses & Certifications</h4>
+                    <ul class="space-y-3">
+                        <li class="text-sm text-neutral-500">
+                            <span class="text-neutral-400">PIC:</span> PLB 123456
+                        </li>
+                        <li class="text-sm text-neutral-500">
+                            <span class="text-neutral-400">ABN:</span> 12 345 678 901
+                        </li>
+                        <li class="text-sm text-neutral-500">
+                            <span class="text-neutral-400">Gas License:</span> GF 12345
+                        </li>
+                    </ul>
+                    <div class="mt-6">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/VBA_logo.svg/200px-VBA_logo.svg.png" alt="VBA Licensed" class="h-10 opacity-50 grayscale">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="text-xs text-neutral-600">
+                    © 2024 AquaFlow Plumbing. All rights reserved.
+                </div>
+                <div class="flex items-center gap-6 text-xs text-neutral-600">
+                    <a href="#" class="hover:text-accent transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-accent transition-colors">Terms</a>
+                    <a href="#" class="hover:text-accent transition-colors">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Fixed Call Button (Mobile) -->
+    <div class="fixed bottom-6 right-6 z-50 md:hidden">
+        <a href="tel:0400000000" class="w-14 h-14 bg-accent rounded-full flex items-center justify-center shadow-lg cta-btn">
+            <span class="iconify text-2xl text-white" data-icon="mdi:phone"></span>
+        </a>
+    </div>
+    
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        let isMenuOpen = false;
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            mobileMenu.classList.toggle('hidden');
+            document.body.style.overflow = isMenuOpen ? 'hidden' : '';
+        });
+        
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                isMenuOpen = false;
+                mobileMenu.classList.add('hidden');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Navbar Background on Scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-primary/95');
+                nav.classList.remove('bg-primary/80');
+            } else {
+                nav.classList.remove('bg-primary/95');
+                nav.classList.add('bg-primary/80');
+            }
+        });
+        
+        // Intersection Observer for Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Animate elements on scroll
+        document.querySelectorAll('.spotlight-card, .testimonial-card, .glass-panel').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+        
+        // Form Submission Handler
+        const form = document.querySelector('form');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Add your form submission logic here
+            alert('Thank you for your message! We will contact you shortly.');
+            form.reset();
+        });
+    </script>
+</body>
+</html>
